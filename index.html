@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B13-A4-Ph-J0b-Tracker</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style>
+  .card {
+    background-color: white;
+    border: 1px solid ;
+    border-radius: 10px;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  .card-body {
+    padding: 16px;
+  }
+  .heading-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 4px;
+  }
+  .text {
+    margin-bottom: 4px;
+    color: #6b7280;
+    font-size: 0.9rem;
+  }
+  .main-btn {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .tab-panel {
+    display: none;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+  .btn-interview {
+    background-color: white;
+    color: green;
+    border: 1px solid;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .btn-interview.selected {
+    background-color: green;
+    color: white;
+  }
+  .btn-rejected {
+    background-color: white;
+    color: red;
+    border: 1px solid;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .btn-rejected.selected {
+    background-color: red;
+    color: white;
+  }
+  .dash-card {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dash-card .label {
+    font-size: 0.8rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .dash-card .count {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1f2937;
+  }
+  .tab-btn-custom {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    background: #f3f4f6;
+    color: #374151;
+  }
+  .tab-btn-custom.active {
+    background: #1d4ed8;
+    color: white;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: #9ca3af;
+  }
+  .empty-state h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #6b7280;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .status-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+  .status-badge.interview {
+     background: white; color: green; 
+    }
+  .status-badge.rejected { 
+    background: white; color: red;
+ }
+</style>
+ </style> 
+</head>
+<body class="bg-base-200" style="background:white; min-height:100vh;">
+  <nav class="w-8/12 mx-auto">
+    <h1 class="text-2xl font-bold mt-6 mb-4 text-gray-800">Job Application Tracker</h1>
+  </nav>
+
+  <section class="w-8/12 mx-auto mb-6">
+    <div style="display:flex; gap:16px;">
+      <div id="dash-total" class="dash-card">
+        <span class="label">Total</span>
+        <span id="count-total" class="count">8</span>
+      </div>
+      <div id="dash-interview" class="dash-card">
+        <span class="label">Interview</span>
+        <span id="count-interview" class="count">0</span>
+      </div>
+      <div id="dash-rejected" class="dash-card">
+        <span class="label">Rejected</span>
+        <span id="count-rejected" class="count">0</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="main w-8/12 mx-auto">
+    <div style="background:white; border-radius:12px; padding:24px;">
+      
+      <div class="section-header flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold text-gray-800">Available Jobs</h3>
+        <p id="jobs-count" class="section-count" style="color:#6b7280; font-size:0.9rem;">8 jobs</p>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:20px;">
+        <button id="tab-1" class="tab-btn-custom active" data-tab="all">All</button>
+        <button id="tab-2" class="tab-btn-custom" data-tab="interview">Interview</button>
+        <button id="tab-3" class="tab-btn-custom" data-tab="rejected">Rejected</button>
+      </div>
+      <div class="tab-panel active" id="panel-all">
+        <div class="card-grid" id="main-container"></div>
+      </div>
+      <div class="tab-panel" id="panel-interview">
+        <div id="interview-cards" class="card-grid"></div>
+        <div class="empty-state" id="empty-interview">
+          <h3>No Interview Yet</h3>
+          <p>Click "Interview" on any job card to track interview invitations here.</p>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-rejected">
+        <div id="rejected-cards" class="card-grid"></div>
+        <div class="empty-state" id="empty-rejected">
+          <h3>No Rejections Recorded</h3>
+          <p>Click "Rejected" on any job card to track rejections here.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+<script src="script.js"></script>
+</body>
+</html>
